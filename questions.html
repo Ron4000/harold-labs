@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harold · Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-qst">
+
+  <canvas id="particleCanvas"></canvas>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="cursor-cat" id="cursorCat">🐭</div>
+  <div class="cursor-cat-follow" id="cursorCatFollow">🐱</div>
+
+  <a href="index.html" class="back-btn">
+    <span class="back-arrow">←</span>
+    <span>Home</span>
+  </a>
+
+  <main class="subpage-wrapper qst-wrapper">
+
+    <header class="subpage-header reveal">
+      <p class="subpage-eyebrow">Inner Dialogue</p>
+      <h1 class="subpage-title">Questions I<br/><em>Asked in My Life</em></h1>
+      <p class="subpage-desc">Not looking for perfect answers just honest questions.</p>
+    </header>
+
+    <!-- QUOTE CARDS -->
+    <section class="qst-grid" aria-label="Life Questions">
+
+      <div class="qst-card glass-card reveal" data-delay="0" data-size="lg">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">What does it mean to be successful  by whose measure?</p>
+        <div class="qst-reflection">
+          <p>Society hands you a template: grades, salary, titles. But I keep wondering is this what success truly are?.</p>
+        </div>
+      </div>
+
+      <div class="qst-card glass-card reveal" data-delay="100">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">Why do people change — and should I be afraid of changing too?</p>
+        <div class="qst-reflection">
+          <p>Change used to feel like losing something. Now it feels more like editing a draft.</p>
+        </div>
+      </div>
+
+      <div class="qst-card glass-card reveal" data-delay="200">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">What makes us feel alive? Is it love, passion, fame, or wealth?</p>
+      </div>
+
+      <div class="qst-card glass-card reveal" data-delay="300" data-size="lg">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">What do I truly want from life not what I think I should want?</p>
+      </div>
+
+      <div class="qst-card glass-card reveal" data-delay="400">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">Would having the life I’ve always wanted truly make me happy and satisfied? </p>
+
+      </div>
+
+      <div class="qst-card glass-card reveal" data-delay="500">
+        <span class="qst-mark">"</span>
+        <p class="qst-question">If I could speak to my future self, what would I need to hear right now?</p>
+      </div>
+
+      <!-- Add your own question card -->
+      <div class="qst-card qst-card--add glass-card reveal" data-delay="600">
+        <span class="qst-add-icon">+</span>
+        <p class="qst-add-label">Add your own question here</p>
+      </div>
+
+    </section>
+
+    <!-- Closing thought -->
+    <div class="qst-closing reveal" data-delay="700">
+      <p class="qst-closing-text">
+        <em>"Minsan, mas may katotohanan pa ang mga tanong natin sa sarili kaysa sa mga sagot na ibinibigay natin."</em>
+      </p>
+    </div>
+
+  </main>
+
+  <!-- Add-question modal -->
+  <div id="qstModal" class="qst-modal" aria-hidden="true">
+    <div class="qst-modal-backdrop" id="qstModalBackdrop"></div>
+    <div class="qst-modal-card" role="dialog" aria-modal="true" aria-labelledby="qstModalTitle">
+      <button class="qst-modal-close" id="qstModalClose" aria-label="Close">✕</button>
+      <h3 id="qstModalTitle">Add a Question</h3>
+      <label class="qst-field">
+        <span>Your name (required)</span>
+        <input id="qstName" type="text" autocomplete="name" />
+      </label>
+      <label class="qst-field">
+        <span>Your question (required)</span>
+        <textarea id="qstText" rows="3"></textarea>
+      </label>
+      <div class="qst-modal-actions">
+        <button id="qstSubmit" class="music-btn">Add Question</button>
+        <button id="qstCancel" class="music-btn" aria-label="Cancel">Cancel</button>
+      </div>
+      <p id="qstError" class="qst-error" aria-live="polite"></p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

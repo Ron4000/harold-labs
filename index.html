@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harold · Personal Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-home">
+
+  <!-- ░░ CANVAS for particles ░░ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ░░ AMBIENT BLOBS ░░ -->
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+
+  <!-- ░░ CUSTOM CURSOR ░░ -->
+  <div class="cursor-cat" id="cursorCat">🐭</div>
+  <div class="cursor-cat-follow" id="cursorCatFollow">🐱</div>
+
+  <main class="home-wrapper">
+
+    <!-- ════════════════════════════════
+         PROFILE CARD
+    ════════════════════════════════ -->
+    <section class="profile-card glass-card" aria-label="Profile">
+
+      <!-- Decorative corner flourishes -->
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <!-- Avatar -->
+      <div class="avatar-zone">
+        <div class="avatar-orbit">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-dot dot-1"></div>
+          <div class="orbit-dot dot-2"></div>
+        </div>
+        <div class="avatar-frame">
+          <!-- Replace src with your own photo -->
+          <img
+            id="profileImg"
+            src="prof.jpg"
+            alt="Harold's Profile Photo"
+            class="avatar-img"
+          />
+        </div>
+        <p class="avatar-tagline">✦ always learning ✦</p>
+      </div>
+
+      <!-- Card header -->
+      <div class="card-header">
+        <h1 class="card-title">Profile</h1>
+        <div class="title-underline"></div>
+      </div>
+
+      <!-- Editable Fields -->
+      <div class="profile-fields">
+
+        <div class="field-row">
+          <span class="field-key">Full Name</span>
+          <span class="field-sep">·</span>
+          <!-- Edit this value -->
+          <span class="field-val">Harold Catague Fulgar</span>
+        </div>
+
+        <div class="field-row">
+          <span class="field-key">Where I Grew Up</span>
+          <span class="field-sep">·</span>
+          <span class="field-val"> Santa Magdalena Sorsogon, Philippines</span>
+        </div>
+
+        <div class="field-row field-row--full">
+          <span class="field-key">How I View My Own Life</span>
+          <span class="field-val field-val--quote">
+            "Na para bang roller coaster, I would describe it as messy,fun, beautiful, and truly grateful."
+          </span>
+        </div>
+
+      </div>
+
+    </section><!-- /profile-card -->
+
+    <!-- ════════════════════════════════
+         NAV BUTTONS
+    ════════════════════════════════ -->
+    <nav class="nav-grid" aria-label="Page Navigation">
+
+      <!-- Education -->
+      <a href="education.html" class="nav-btn btn-edu" data-tilt>
+        <div class="btn-glow"></div>
+        <div class="btn-icon-wrap">
+          <svg viewBox="0 0 60 60" class="btn-svg" aria-hidden="true">
+            <rect x="6" y="10" width="48" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M6 18h48" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 10v8M40 10v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="14" y="24" width="12" height="10" rx="2" fill="currentColor" opacity=".3"/>
+            <rect x="30" y="24" width="18" height="2.5" rx="1.25" fill="currentColor" opacity=".5"/>
+            <rect x="30" y="29" width="12" height="2.5" rx="1.25" fill="currentColor" opacity=".5"/>
+            <rect x="14" y="38" width="34" height="2.5" rx="1.25" fill="currentColor" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="btn-text">
+          <span class="btn-label">Educational</span>
+          <span class="btn-sub">Background</span>
+        </div>
+        <span class="btn-arrow">↗</span>
+      </a>
+
+      <!-- Hobbies -->
+      <a href="hobbies.html" class="nav-btn btn-hob" data-tilt>
+        <div class="btn-glow"></div>
+        <div class="btn-icon-wrap">
+          <svg viewBox="0 0 60 60" class="btn-svg" aria-hidden="true">
+            <circle cx="18" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="18" cy="20" r="3" fill="currentColor" opacity=".4"/>
+            <path d="M30 14 Q38 8 46 14 Q54 20 46 28 Q38 36 30 28 Q22 20 30 14Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M14 38 Q20 32 26 36 Q32 40 38 34 Q44 28 50 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="btn-text">
+          <span class="btn-label">Interests &amp;</span>
+          <span class="btn-sub">Hobbies</span>
+        </div>
+        <span class="btn-arrow">↗</span>
+      </a>
+
+      <!-- Questions -->
+      <a href="questions.html" class="nav-btn btn-qst" data-tilt>
+        <div class="btn-glow"></div>
+        <div class="btn-icon-wrap">
+          <svg viewBox="0 0 60 60" class="btn-svg" aria-hidden="true">
+            <circle cx="30" cy="28" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M24 22c0-3.3 2.7-6 6-6s6 2.7 6 6c0 2.5-1.5 4.5-3.5 5.5C30.5 28.5 30 30 30 31.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="30" cy="36" r="1.5" fill="currentColor"/>
+            <path d="M26 46 L30 52 L34 46" fill="currentColor" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="btn-text">
+          <span class="btn-label">Questions I</span>
+          <span class="btn-sub">Asked in My Life</span>
+        </div>
+        <span class="btn-arrow">↗</span>
+      </a>
+
+    </nav><!-- /nav-grid -->
+
+    <div class="ask-cta">
+      <button id="askBtn" class="music-btn">Your question for me?</button>
+    </div>
+
+    <footer class="home-footer">
+      <span class="footer-sig">crafted with curiosity</span>
+      <span class="footer-dot">·</span>
+      <span class="footer-year" id="footYear"></span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

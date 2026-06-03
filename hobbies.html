@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harold · Interests & Hobbies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ══════════════════════════════════════════
+       HOBBY SECTIONS — stacked full-width cards
+       ══════════════════════════════════════════ */
+
+    .hobby-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      width: 100%;
+    }
+
+    /* ── Each hobby is one full-width glass card ── */
+    .hs-card {
+      width: 100%;
+      padding: 2rem 2.25rem 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ── Card top row: icon + title ── */
+    .hs-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hs-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .hs-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--clr-text);
+      letter-spacing: -0.01em;
+    }
+
+    /* Thin accent bar grows from the title */
+    .hs-title-bar {
+      flex: 1;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--clr-accent), transparent);
+      border-radius: 2px;
+      opacity: 0.35;
+      margin-left: 0.5rem;
+    }
+
+    /* ── Description text ── */
+    .hs-desc {
+      font-family: var(--font-serif);
+      font-size: 0.97rem;
+      color: var(--clr-text-muted);
+      line-height: 1.85;
+    }
+
+    /* ══════════════════════════════════════════
+       IMAGE CONTAINERS
+       ══════════════════════════════════════════ */
+
+    /* Base image slot */
+    .img-slot {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+    }
+    
+    .img-slot:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: 0 20px 55px rgba(0,0,0,0.55), 0 0 32px var(--clr-glow);
+    }
+    .img-slot img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease;
+    }
+    .img-slot:hover img { transform: scale(1.05); }
+
+    /* Hover caption strip */
+    .img-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.2rem 0.85rem 0.55rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.68), transparent);
+      font-family: var(--font-hand);
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.8);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    .img-slot:hover .img-caption { opacity: 1; transform: translateY(0); }
+
+    /* ── Placeholder (before real image is added) ── */
+    .img-slot.placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border-style: dashed;
+      border-color: rgba(255,255,255,0.14);
+      cursor: pointer;
+    }
+    .ph-icon  { font-size: 2rem; opacity: 0.28; }
+    .ph-name  { font-family: var(--font-hand); font-size: 0.9rem; color: var(--clr-text-dim); }
+    .ph-hint  { font-family: var(--font-serif); font-size: 0.7rem; color: var(--clr-text-dim); opacity: 0.5; }
+
+    /* ── SIZE HELPERS ── */
+    .img-single    { aspect-ratio: 16 / 9; }   /* general full-width helper */
+    .img-wide      { aspect-ratio: 16 / 9; }   /* adventure1 landscape */
+    .img-portrait  { aspect-ratio: 4 / 5; }    /* vertical layouts */
+
+    /* ── Layout blocks ── */
+    .img-block-single { width: 100%; }
+    
+    /* Specific control for portrait alignment within a card */
+    .img-block-portrait-align {
+      align-self: flex-start;
+      width: 100%;
+      max-width: 450px; /* Constrains vertical stretch on wide viewports */
+    }
+
+    /* ── Adventure: wide top + two portraits side-by-side ── */
+    .img-block-adv {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .img-row-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    /* ══════════════════════════════════════════
+       LIGHTBOX
+       ══════════════════════════════════════════ */
+    .lightbox-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      backdrop-filter: blur(16px);
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-overlay.active { opacity: 1; pointer-events: all; }
+    .lightbox-overlay img {
+      max-width: 92vw; max-height: 90vh;
+      border-radius: var(--r-md);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+      transform: scale(0.9);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .lightbox-overlay.active img { transform: scale(1); }
+    .lb-close {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      font-size: 1.1rem; color: white; cursor: pointer;
+      background: rgba(255,255,255,0.1); border: none;
+      width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .hs-card { padding: 1.5rem 1.25rem 1.75rem; }
+      .img-row-pair { grid-template-columns: 1fr; }
+      .img-portrait { aspect-ratio: 4 / 3; } /* balances out extreme aspect ratios on mobile */
+      .img-block-portrait-align { max-width: 100%; }
+    }
+
+    /* ── MUSIC CONTROL ───────────────────────────────────── */
+    .music-control {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 6000;
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .music-btn {
+      background: var(--clr-accent, #f4a261);
+      color: #111;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+    }
+    .music-btn:focus { outline: 2px solid rgba(255,255,255,0.08); }
+    .music-status {
+      font-family: var(--font-serif);
+      color: var(--clr-text-muted);
+      font-size: 0.95rem;
+      padding-right: 6px;
+      user-select: none;
+    }
+    @media (max-width: 480px) {
+      .music-control { right: 12px; bottom: 12px; }
+      .music-btn { padding: 7px 10px; font-size: 0.85rem; }
+      .music-status { font-size: 0.85rem; }
+    }
+
+  </style>
+</head>
+<body class="page-hob">
+
+  <!-- ░░ CANVAS for particles ░░ -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ░░ AMBIENT BLOBS ░░ -->
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+
+  <!-- ░░ CUSTOM CURSOR ░░ -->
+  <div class="cursor-cat" id="cursorCat">🐭</div>
+  <div class="cursor-cat-follow" id="cursorCatFollow">🐱</div>
+
+  <div class="lightbox-overlay" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <img id="lbImg" src="" alt="Full view" />
+  </div>
+
+  <a href="index.html" class="back-btn">
+    <span class="back-arrow">←</span>
+    <span>Home</span>
+  </a>
+
+  <main class="subpage-wrapper">
+
+    <header class="subpage-header reveal">
+      <p class="subpage-eyebrow">What Fuels Me</p>
+      <h1 class="subpage-title">Interests &amp;<br/><em>Hobbies</em></h1>
+      <p class="subpage-desc">The things I love doing — pure passion, no deadlines.</p>
+    </header>
+
+    <div class="hobby-sections">
+
+      <article class="hs-card glass-card reveal" data-delay="0">
+
+        <div class="hs-top">
+          <span class="hs-icon">✍️</span>
+          <h2 class="hs-title">Journaling</h2>
+          <div class="hs-title-bar"></div>
+        </div>
+
+        <p class="hs-desc">
+          I love writing down my thoughts, ideas, or simply to write down what I am
+          grateful in a day. This is my way of reflection — taking time to think of
+          how my life is, regulating my emotions, and impulses.
+        </p>
+
+        <div class="img-slot img-portrait img-block-portrait-align" data-src="images/journaling.jpg">
+          <img src="journaling.jpg" alt="Journaling image" />
+          <span class="img-caption">Daily reflections ✍️</span>
+        </div>
+
+      </article>
+
+
+      <article class="hs-card glass-card reveal" data-delay="120">
+
+        <div class="hs-top">
+          <span class="hs-icon">🏔️</span>
+          <h2 class="hs-title">Adventure</h2>
+          <div class="hs-title-bar"></div>
+        </div>
+
+        <p class="hs-desc">
+          Adventure means a lot to me. I enjoy exploring new places and experiencing
+          the different beauty of nature. I also value the effort and hard work it
+          takes to reach those beautiful destinations — it makes the experience even
+          more rewarding.
+        </p>
+
+        <div class="img-block-adv">
+
+          <div class="img-slot img-wide" data-src="images/adventure1.jpg">
+            <img src="adventure1.jpg" alt="Adventure" />
+            <span class="img-caption">Mount Pulog Sorsogon Bacon 🌄</span>
+          </div>
+
+          <div class="img-row-pair">
+            <div class="img-slot img-portrait" data-src="images/adventure2.jpg">
+              <img src="adventure2.jpg" alt="Adventure 2" />
+              <span class="img-caption">Casiguran Sorsogon Falls 🏔️</span>
+            </div>
+
+            <div class="img-slot img-portrait" data-src="images/adventure3.jpg">
+              <img src="adventure3.jpg" alt="Adventure 3" />
+              <span class="img-caption">Mount Cabanbanan Sorsongon 🏔️</span>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+
+  <article class="hs-card glass-card reveal" data-delay="180">
+  <div class="hs-top">
+    <span class="hs-icon">🦜</span>
+    <h2 class="hs-title">Bird Raising</h2>
+    <div class="hs-title-bar"></div>
+  </div>
+
+  <p class="hs-desc">
+    I clearly remember how I started raising birds and caring for them like they were my
+     own children. Since I was a child, I have always loved birds. I am fascinated by their
+     ability to fly and by the different colors they have. I am truly amazed by how beautiful
+    and unique they are.
+
+  </p>
+
+  <div class="img-slot img-portrait img-block-portrait-align" data-src="images/bird_care.jpg">
+    <img src="bird_image.jpg" alt="bird and me image" />
+    <span class="img-caption">They were my children</span>
+  </div>
+</article>
+
+
+<article class="hs-card glass-card reveal" data-delay="180">
+  <div class="hs-top">
+    <span class="hs-icon">🎵</span>
+    <h2 class="hs-title">Music I love listening to:</h2>
+    <div class="hs-title-bar"></div>
+  </div>
+
+  <p class="hs-desc">
+    It depends on my mood and what's going on. For example,
+    in the evening, while sipping my favorite tea, I love listening
+    to classical music. When I'm cleaning, I prefer listening to pop 
+    music. The only genre I don't really enjoy is rock music.
+
+  </p>
+
+  <div class="img-slot img-portrait img-block-portrait-align" data-src="images/bird_care.jpg">
+    <img src="listeningmusic.jpg" alt="music image" />
+    <span class="img-caption">This is where I find peace</span>
+  </div>
+</article>
+
+
+<article class="hs-card glass-card reveal" data-delay="180">
+  <div class="hs-top">
+    <span class="hs-icon">🏃‍♂️</span>
+    <h2 class="hs-title">Walking, jogging and cycling:</h2>
+    <div class="hs-title-bar"></div>
+  </div>
+
+  <p class="hs-desc">
+    This is what I love doing when my mind feels like a storm, 
+    when I simply want some peace of mind away from worries and 
+    drama, or when I just need to escape the chaos of the world around me.
+    I find that being in nature and moving my body helps me clear
+    my mind and find a sense of calm. I also enjoy the physical benefits
+    of walking, jogging, and cycling, such as improved cardiovascular
+    health and increased energy levels.
+
+  </p>
+
+  <div class="img-slot img-portrait img-block-portrait-align" data-src="images/bird_care.jpg">
+    <img src="cardio.jpg" alt="cardio image" />
+    <span class="img-caption">This is where I find peace</span>
+  </div>
+</article>
+
+
+<article class="hs-card glass-card reveal" data-delay="180">
+  <div class="hs-top">
+    <span class="hs-icon">📖</span>
+    <h2 class="hs-title">Reading:</h2>
+    <div class="hs-title-bar"></div>
+  </div>
+
+  <p class="hs-desc">
+    I don't really like reading, but when I find something 
+    that interests me, I do enjoy reading it. I also read because 
+    of the many important benefits that reading provides.
+
+  </p>
+
+  <div class="img-slot img-portrait img-block-portrait-align" data-src="images/bird_care.jpg">
+    <img src="reading.jpg" alt="reading image" />
+    <span class="img-caption">I read when it matters to my mind.</span>
+  </div>
+</article>
+
+
+    </div></main>
+
+  <script src="script.js"></script>
+  <!-- Hobbies background audio (semantic) + persistent control -->
+  <audio id="audiomusic" src="audiomusic.mp3" preload="auto" loop></audio>
+  <div class="music-control" id="musicControl" aria-live="polite">
+    <button id="audioToggle" class="music-btn" aria-pressed="false" aria-label="Play or pause music">Play</button>
+    <span id="audioStatus" class="music-status">Paused</span>
+  </div>
+
+  <script>
+    /* ── LIGHTBOX ─────────────────────────────────────── */
+    const lb      = document.getElementById('lightbox');
+    const lbImg   = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+
+    const openLb  = (src) => { lbImg.src = src; lb.classList.add('active'); };
+    const closeLb = () => { lb.classList.remove('active'); };
+
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    /* Function to re-bind event listeners to active image slots */
+    const bindLightboxEvents = () => {
+      document.querySelectorAll('.img-slot:not(.placeholder)').forEach(slot => {
+        slot.removeEventListener('click', slot._lightboxHandler);
+        
+        slot._lightboxHandler = () => { if (slot.dataset.src) openLb(slot.dataset.src); };
+        slot.addEventListener('click', slot._lightboxHandler);
+      });
+    };
+
+    // Initial binding
+    bindLightboxEvents();
+
+    /* ── PLACEHOLDER: local file picker preview ─────────── */
+    document.querySelectorAll('.img-slot.placeholder').forEach(ph => {
+      ph.title = 'Click to preview a local image file';
+      ph.addEventListener('click', () => {
+        const inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          ph.classList.remove('placeholder');
+          ph.innerHTML = `<img src="${url}" alt="${file.name}" />
+                          <span class="img-caption">${file.name}</span>`;
+          ph.dataset.src = url;
+          ph.style.cursor = 'zoom-in';
+          bindLightboxEvents();
+        };
+        inp.click();
+      });
+    });
+  </script>
+</body>
+</html>

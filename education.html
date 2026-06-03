@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harold · Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Syne:wght@400;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-edu">
+
+  <canvas id="particleCanvas"></canvas>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="cursor-cat" id="cursorCat">🐭</div>
+  <div class="cursor-cat-follow" id="cursorCatFollow">🐱</div>
+
+  <!-- Back button -->
+  <a href="index.html" class="back-btn" aria-label="Back to Home">
+    <span class="back-arrow">←</span>
+    <span>Home</span>
+  </a>
+
+  <main class="subpage-wrapper">
+
+    <header class="subpage-header reveal">
+      <h1 class="subpage-title">Educational<br/><em>Background</em></h1>
+      <p class="subpage-desc">Moments that shaped the way I think.</p>
+    </header>
+
+    <!-- TIMELINE -->
+    <section class="timeline" aria-label="Education Timeline">
+
+      <!-- Each .tl-item alternates left/right via CSS -->
+
+      <div class="tl-item reveal" data-delay="0">
+        <div class="tl-dot">
+          <span class="tl-icon">🧑</span>
+        </div>
+        <div class="tl-card glass-card">
+          <span class="tl-period">2011 – 2017</span>
+          <h2 class="tl-school">Elementary School</h2>
+          <!-- Edit school name -->
+          <p class="tl-name">Bialoyon Elementary School</p>
+          <p class="tl-location">Santa Magdalena, Sorsogon</p>
+          <p class="tl-detail">The years of wonder, learning to read, to count, to dream. </br>
+           Every laugh, tears, was a precious recipe that shape my character.</p>
+          <div class="tl-badge">Foundation Years</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-delay="100">
+        <div class="tl-dot">
+          <span class="tl-icon">😊</span>
+        </div>
+        <div class="tl-card glass-card">
+          <span class="tl-period">2018 – 2021</span>
+          <h2 class="tl-school">Junior High School</h2>
+          <p class="tl-name">Santa Magdalena National High School</p>
+          <p class="tl-location">Santa Magdalena, Sorsogon</p>
+          <p class="tl-detail">These were the years when I slowly built my confidence and
+             formed meaningful connections with others. Even though I was naturally shy,
+              I learned how to open up, make genuine friendships, and meet people who would 
+              later become important parts of my life. During this time, I experience to be
+              bullied and vulnerable can't stand up for myself but gained a deeper
+              understanding of the world around me.
+              , learned valuable lessons, and experienced 
+              personal growth in ways I never expected.
+
+          </p>
+          <div class="tl-badge">Growth Years</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-delay="200">
+        <div class="tl-dot">
+          <span class="tl-icon">🌱❤️</span>
+        </div>
+        <div class="tl-card glass-card">
+          <span class="tl-period">2022 – 2024</span>
+          <h2 class="tl-school">Senior High School</h2>
+          <p class="tl-name">Santa Magdalena National High School</p>
+          <p class="tl-location">Santa Magdalena, Sorsogon</p>
+          <p class="tl-detail">I chose the GAS (General Academic Strand), a path that helped me 
+            explore different perspectives and better understand myself.
+            These were also the years when I experienced first love for 
+            the very first time, meeting someone who became deeply special
+             to me, and the first girl I proudly introduced to my beloved mother.
+  </p>
+          <div class="tl-badge tl-badge--alt">Years of Love and Growth</div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal" data-delay="300">
+        <div class="tl-dot">
+          <span class="tl-icon">💻</span>
+        </div>
+        <div class="tl-card glass-card tl-card--featured">
+          <span class="tl-period">2025 – Present(2026)</span>
+          <h2 class="tl-school">College (Second Year)</h2>
+          <p class="tl-name">CCDI Sorsogon</p>
+          <p class="tl-location">Sorsogon City, Philippines</p>
+          <p class="tl-detail">Bachelor of Science in Computer Communication Development. Building, breaking, and rebuilding systems. This is where the real work begins.</p>
+          <div class="tl-badge tl-badge--featured">Current ✦</div>
+        </div>
+      </div>
+
+    </section><!-- /timeline -->
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
