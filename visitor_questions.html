@@ -30,15 +30,19 @@
       <p class="subpage-desc">Anonymous questions submitted by visitors — anyone can see them.</p>
     </header>
 
+    <section class="visitor-form-section">
+      <form action="https://formspree.io/f/mqeobbao" method="POST" class="visitor-form">
+        <label for="question">Your Question:</label>
+        <textarea id="question" name="question" rows="4" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+
     <section class="qst-grid" aria-label="Visitor Questions">
-
-      <!-- Add new question placeholder -->
-      <div class="qst-card qst-card--add glass-card reveal" data-delay="600">
-        <span class="qst-add-icon">+</span>
-        <p class="qst-add-label">Ask a question anonymously</p>
-        <p class="qst-add-hint">Click here to add your question — no name required</p>
+      <!-- Submitted questions will be displayed here -->
+      <div class="qst-placeholder">
+        <p>Submitted questions will appear here after you've set up the form endpoint.</p>
       </div>
-
     </section>
 
     <div class="qst-closing reveal" data-delay="700">
@@ -46,24 +50,6 @@
     </div>
 
   </main>
-
-  <!-- Modal for anonymous question -->
-  <div id="visitorModal" class="qst-modal" aria-hidden="true">
-    <div class="qst-modal-backdrop" id="visitorModalBackdrop"></div>
-    <div class="qst-modal-card" role="dialog" aria-modal="true" aria-labelledby="visitorModalTitle">
-      <button class="qst-modal-close" id="visitorModalClose" aria-label="Close">✕</button>
-      <h3 id="visitorModalTitle">Ask anonymously</h3>
-      <label class="qst-field">
-        <span>Your question (required)</span>
-        <textarea id="visitorQText" rows="3"></textarea>
-      </label>
-      <div class="qst-modal-actions">
-        <button id="visitorSubmit" class="music-btn">Submit</button>
-        <button id="visitorCancel" class="music-btn" aria-label="Cancel">Cancel</button>
-      </div>
-      <p id="visitorError" class="qst-error" aria-live="polite"></p>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
